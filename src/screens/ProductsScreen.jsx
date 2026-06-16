@@ -67,9 +67,9 @@ const ProductsScreen = ({ navigation }) => {
   const displayedProducts = getFilteredAndSortedProducts();
 
   const renderSortModal = () => (
-    <Modal visible={sortModalVisible} transparent animationType="slide">
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContent}>
+    <Modal visible={sortModalVisible} transparent animationType="slide" onRequestClose={() => setSortModalVisible(false)}>
+      <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setSortModalVisible(false)}>
+        <TouchableOpacity activeOpacity={1} style={styles.modalContent}>
           <Text style={styles.modalTitleBlue}>Sort by</Text>
           <TouchableOpacity style={styles.modalOption} onPress={() => { setSortBy('newest'); setSortModalVisible(false); }}>
             <Text style={styles.modalOptionText}>Newest arrivals</Text>
@@ -86,15 +86,15 @@ const ProductsScreen = ({ navigation }) => {
           <TouchableOpacity style={[styles.modalOption, { borderBottomWidth: 0 }]} onPress={() => { setSortBy('best-sellers'); setSortModalVisible(false); }}>
             <Text style={styles.modalOptionText}>Best sellers</Text>
           </TouchableOpacity>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 
   const renderFilterModal = () => (
-    <Modal visible={filterModalVisible} transparent animationType="slide">
-      <View style={styles.filterModalOverlay}>
-        <View style={styles.filterModalContent}>
+    <Modal visible={filterModalVisible} transparent animationType="slide" onRequestClose={() => setFilterModalVisible(false)}>
+      <TouchableOpacity style={styles.filterModalOverlay} activeOpacity={1} onPress={() => setFilterModalVisible(false)}>
+        <TouchableOpacity activeOpacity={1} style={styles.filterModalContent}>
           <View style={styles.filterHeaderRow}>
             <Text style={styles.modalTitleBlue}>Filters</Text>
           </View>
@@ -160,8 +160,8 @@ const ProductsScreen = ({ navigation }) => {
               <Text style={styles.filterApplyText}>Apply filter</Text>
             </TouchableOpacity>
           </View>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
   },
   floatingIcon: {
     width: wp('4%'),
-    height: wp('4%'),
+    height: wp('4.5%'),
     marginRight: wp('2%'),
   },
   floatingText: {

@@ -29,7 +29,7 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <TouchableOpacity style={styles.card} onPress={handleProductPress} activeOpacity={0.9}>
+    <View style={styles.card}>
       <View style={styles.imageContainer}>
         <Image source={{ uri: product.image }} style={styles.image} resizeMode="contain" />
         <TouchableOpacity style={styles.wishlistButton} onPress={handleToggleWishlist}>
@@ -44,19 +44,19 @@ const ProductCard = ({ product }) => {
         <Text style={styles.brandText} numberOfLines={1}>{brand}</Text>
         <Text style={styles.title} numberOfLines={1}>{product.title}</Text>
         <View style={styles.priceContainer}>
-          <View style={styles.priceLeft}>
+          <View style={styles.priceRow}>
             <Text style={styles.price}>₹{discountedPrice}</Text>
-            <View style={styles.originalPriceRow}>
-              <Text style={styles.originalPrice}>₹{originalPrice}</Text>
-              <Text style={styles.discountText}>{discountPercent}% OFF</Text>
-            </View>
+            <TouchableOpacity style={styles.tryBuyContainer} onPress={handleProductPress}>
+              <Image source={require('../Assets/Images/TryBuy.png')} style={styles.tryBuyImage} resizeMode="contain" />
+            </TouchableOpacity>
           </View>
-          <View style={styles.tryBuyContainer}>
-            <Image source={require('../Assets/Images/TryBuy.png')} style={styles.tryBuyImage} resizeMode="contain" />
+          <View style={styles.originalPriceRow}>
+            <Text style={styles.originalPrice}>₹{originalPrice}</Text>
+            <Text style={styles.discountText}>{discountPercent}% OFF</Text>
           </View>
         </View>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 
@@ -98,16 +98,16 @@ const styles = StyleSheet.create({
     fontFamily: 'LeagueSpartan-Regular',
     fontSize: wp('3%'),
     color: '#666',
-    marginBottom: hp('1%'),
+    // marginBottom: hp('0.5%'),
   },
   priceContainer: {
+    flexDirection: 'column',
+    // marginTop: hp('0.5%'),
+  },
+  priceRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: hp('0.5%'),
-  },
-  priceLeft: {
-    flexDirection: 'column',
   },
   originalPriceRow: {
     flexDirection: 'row',
@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tryBuyImage: {
-    width: wp('12%'),
-    height: hp('2%'),
+    width: wp('18%'),
+    height: hp('3%'),
   },
 });
 

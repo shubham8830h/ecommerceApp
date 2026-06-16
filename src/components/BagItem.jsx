@@ -131,8 +131,8 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   tryBuyImage: {
-    width: wp('15%'),
-    height: hp('2%'),
+    width: wp('18%'),
+    height: hp('3%'),
     marginBottom: hp('1.5%'),
   },
   actionRow: {
